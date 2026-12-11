@@ -1,0 +1,172 @@
+<html>
+    
+        <title>Portfolio</title>
+                <!-- HEADER -->
+<style>
+body {
+  margin: 0;
+  font-family: 'Lato', sans-serif;
+  background-color: #B1A9B0;
+}
+	
+	.footer_section {
+		background-color: #590274;
+		color: #f2f2f2;
+		padding: 14px 16px;
+		bottom: 0;          /* Aligns it to the very top */
+      	left: 0;
+		width: 100%;
+		
+	}
+	.nav-left, .nav-right {
+		Display: flex;
+		gap: 20px;
+	}
+	
+.topnav {
+	z-index: 10;
+  overflow: hidden;
+  background-color: #590274;
+  position: fixed; /* Pins the menu to the screen */
+      top: 0;          /* Aligns it to the very top */
+      left: 0;
+      width: 100%;     /* Stretches across the full width */
+display: flex;
+	justify-content: space-between;
+}
+
+.topnav a {
+  float: right;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 20px;
+}
+
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+.topnav a.active {
+  background-color: #26043B;
+  color: white;
+}
+	
+.content {
+      margin-top: 60px;
+      padding: 20px;
+          }
+    .text-box {
+      flex: 1;             /* Allows the text box to fill the remaining space */
+      background-color: #f9f9f9;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid #eee;
+    }
+
+    .text-box h2 {
+      margin-top: 0;
+    }
+
+     /* Container that places the frames next to each other */
+    .gallery-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px; /* Space between the two frames */
+      padding: 20px;
+    }
+
+    /* Styling for each picture frame */
+    .image-frame {
+      border: 10px solid #2c2c2c; /* Outer frame border */
+      padding: 12px;              /* Inner white mat effect */
+      background-color: #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      max-width: 350px;
+    }
+
+    /* Keeps images cleanly sized inside their frames */
+    .image-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .video-frame {
+      max-width: 720px;
+      margin: 20px auto;
+      padding: 12px; /* Creates a mat/inner frame effect */
+      background-color: #1e1e1e;
+      border: 4px solid #333;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: none;
+      border-radius: 6px;
+    }
+
+</style>
+<body>
+
+<div class="topnav">
+	<div>
+  <a href="home.html">Sean Hammer</a>
+  </div>
+	<div>
+  <a class="active" href="home.html">Home</a>
+  <a href="#contact">Contact</a>
+  <a href="models.html">Models</a>
+  <a href="games.html">Games </a>
+	</div>
+	
+	</div>
+
+<main class="content">
+  <section id="videos">
+<!--    <h2>Videos</h2>-->
+<!--    <p>This is linked to the Videos menu option. Middle of the page content.</p>-->
+    <div class="video-frame">
+<!--
+        <iframe 
+      src="https://www.youtube.com/embed/9vDNPGEk5Ac?si=2IoNDN7Q04xFlxPU" 
+      title="Embedded Video" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen>
+        </iframe>
+-->
+		<iframe width="560" height="315" src="https://www.youtube.com/embed/9vDNPGEk5Ac?si=2IoNDN7Q04xFlxPU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+  </section>
+  <section id="home">
+<!--
+    <h1>Welcome</h1>
+    <p>This is linked to the Home menu option.Top of the page content.</p>
+-->
+    <div class="gallery-row">
+      <div class="image-frame">
+      <a href="models.html">
+      <img src="" alt="MODELS"></a>
+      </div>
+
+      <div class="image-frame">
+      <a href="games.html">
+      <img src="image.jpg" alt="GAMES"></a>
+    </div>
+  </div>
+  </section>  
+</main>
+	<section id="contact" class="footer_section">
+    <h2>Contact me</h2>
+    <p>(716) 592-2640&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; schammer2005@gmail.com</p>
+  </section>
+</body>
+
+                
+</html>
