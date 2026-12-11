@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stacked Image Gallery</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Card Deck Photo Galleries</title>
   <style>
-    /* Basic page centering */
-    body {
+body {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -16,7 +15,24 @@
       background-color: #B1A9B0;
       font-family: Arial, Helvetica, sans-serif;
     }
-
+	  
+ .galleryText {
+      width: 100%;
+    max-width: 400px;
+    padding: 10px 14px;
+    margin-top: 10px;
+    font-family: inherit;
+    font-size: 16px; /* Prevents auto-zoom on mobile Safari */
+    color: #fff;
+   background-color: #590274;
+    border: 4px solid #26043B;
+    border-radius: 6px;
+    }
+.nav-left, .nav-right {
+		Display: flex;
+		gap: 20px;
+	}
+	
 .topnav {
 	z-index: 10;
   overflow: hidden;
@@ -25,7 +41,10 @@
       top: 0;          /* Aligns it to the very top */
       left: 0;
       width: 100%;     /* Stretches across the full width */
+display: flex;
+	justify-content: space-between;
 }
+
 
 .topnav a {
   float: right;
@@ -49,59 +68,82 @@
       margin-top: 60px;
       padding: 20px;
           }
-          
- .side-by-side-container {
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #B1A9B0;
+      color: #f5f5f5;
+      min-height: 100vh;
       display: flex;
-      align-items: center; /* Vertically centers the image and text box */
-      gap: 24px;           /* Creates space between the image and text box */
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 20px;
-      border: 3px solid #000;
-      border-radius: 8px;
-      font-family: Arial, sans-serif;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem;
     }
 
-    .side-by-side-container img {
-      width: 300px;
-      height: auto;
-      border-radius: 6px;
-      object-fit: cover;
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
     }
 
-    .text-box {
-      flex: 1;             /* Allows the text box to fill the remaining space */
-      background-color: #f9f9f9;
-      padding: 20px;
-      border-radius: 6px;
-      border: 1px solid #eee;
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
     }
 
-    .text-box h2 {
-      margin-top: 0;
-    }    
-    /* Container for the stacked cards */
-    .gallery-stack {
+    header p {
+      color: #000;
+      font-size: 1rem;
+    }
+
+    /* Grid layout for the 3 galleries */
+    .galleries-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 4rem 2.5rem;
+      width: 100%;
+      max-width: 1150px;
+      justify-items: center;
+    }
+
+    .gallery-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .gallery-title {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Card Deck Container */
+    .card-deck {
       position: relative;
-      width: 720px;
-      height: 405px;
+      width: 260px;
+      height: 360px;
       cursor: pointer;
+      user-select: none;
     }
 
-    /* Individual image card styling */
+    /* Individual Photo Cards */
     .card {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       border-radius: 16px;
       overflow: hidden;
-      background: #fff;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-      border: 6px solid #fff;
-      box-sizing: border-box;
-      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+      background-color: #242424;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      border: 4px solid #ffffff;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.35s ease;
+      transform-origin: center bottom;
     }
 
     .card img {
@@ -109,246 +151,194 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      pointer-events: none; /* Prevents dragging the image file */
+      pointer-events: none;
     }
 
-    /* Stack positioning based on order */
-    .card:nth-child(1) {
-      z-index: 4;
-      transform: rotate(0deg) translateY(0);
+    .card-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 500;
     }
 
-    .card:nth-child(2) {
-      z-index: 3;
-      transform: rotate(4deg) translate(10px, 6px) scale(0.97);
+    /* Animation state when a card is dismissed to the back */
+    .card.is-swiping {
+      transform: translateX(130%) rotate(18deg) !important;
+      opacity: 0;
     }
 
-    .card:nth-child(3) {
-      z-index: 2;
-      transform: rotate(-4deg) translate(-10px, 12px) scale(0.94);
-    }
-
-    .card:nth-child(n+4) {
-      z-index: 1;
-      transform: rotate(2deg) translateY(18px) scale(0.91);
-      opacity: 0.7;
-    }
-
-    /* Animation class when a card is dismissed */
-    .card.fly-out {
-      transform: translateX(120%) rotate(15deg) !important;
-      opacity: 0 !important;
-    }
-
-    /* Optional Controls */
-    .controls {
-      margin-top: 35px;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-    }
-
-    button {
-      padding: 10px 20px;
-      font-size: 15px;
+    /* Controls */
+    .next-btn {
+      margin-top: 1.75rem;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.95rem;
       font-weight: 600;
       color: #fff;
-      background-color: #590224;
+      background-color: #26043B;
       border: none;
-      border-radius: 8px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    button:hover {
-      background-color: #444;
+    .next-btn:hover {
+      background-color: #e2e2e2;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    .next-btn:active {
+      transform: translateY(0);
     }
   </style>
 </head>
 <body>
-
 <div class="topnav">
-  <a  href="home.html">Home</a>
-  <a  href="models.html">Models</a>
-  <a  class="active" href="games.html">Games</a>
-  <a href="#home">Sean Hammer</a>
+	<div>
+  <a href="home2.html">Sean Hammer</a>
+	</div>
+	<div>
+  <a  href="home2.html">Home</a>
+  <a  href="models2.html">Models</a>
+  <a  class="active" href="games2.html">Games</a>
+</div>
  </div>
-<main class="content">
-  <!-- Gallery Container -->
-  <div class="gallery-stack" id="gallery">
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 1 could be">
-        </div>
-    </div>
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 2 could be">
-        </div>
-    </div>
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 3 could be">
-        </div>
-    </div>
-   </div>
+  <header>
+    <h1>My Model Galleries</h1>
+    <p>Click any photo stack or button to deal the next card</p>
+  </header>
 
-  <!-- Controls -->
-  <div class="controls">
-    <button id="nextBtn">Next</button>
-  </div></main>
+  <div class="galleries-container">
+    
+    <!-- Gallery 1: Nature -->
+    <section class="gallery-wrapper">
+      <h2 class="gallery-title">Gallery 1</h2>
+      <div class="card-deck" data-deck>
+        <div class="card">
+          <img src="https://play-lh.googleusercontent.com/UV4ptzFCTi4sprj3kA1FXpQuGMjl7oFhWHUOqPH5cNgwcmiatn3KNfZ7DTInLZbPzvdR6AElXJj2Encuwmga=w480-h960" alt="Mountain Valley" />
+          <div class="card-caption">Demo Amime Image</div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos" alt="River Canyon" />
+          <div class="card-caption">River Canyon</div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos" alt="Snowy Peaks" />
+          <div class="card-caption">Snowy Peaks</div>
+        </div>
+		  </div>
+      <button class="next-btn" type="button">Next</button>
+		<div class="galleryText"><p>Description</p>
+		</div>
+    </section>
+
+    <!-- Gallery 2: Architecture -->
+    <section class="gallery-wrapper">
+      <h2 class="gallery-title">Gallery 2</h2>
+      <div class="card-deck" data-deck>
+        <div class="card">
+          <img src="https://picsum.photos" alt="Skyscraper" />
+          <div class="card-caption">Glass Skyscraper</div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos" alt="City Building" />
+          <div class="card-caption">Geometric Facade</div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos" alt="Harbor City" />
+          <div class="card-caption">Harbor Skyline</div>
+        </div>
+      </div>
+      <button class="next-btn" type="button">Next</button>
+		<div class="galleryText"><p>Description</p>
+		</div>
+		
+    </section>
+
+    <!-- Gallery 3: Lifestyle & Travel -->
+    <section class="gallery-wrapper">
+      <h2 class="gallery-title">Gallery 3</h2>
+      <div class="card-deck" data-deck>
+        <div class="card">
+          <img src="https://picsum.photos" alt="Coffee Pour" />
+          <div class="card-caption">Morning Pour-Over</div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos" alt="Strawberries" />
+          <div class="card-caption">Summer Harvest</div>
+        </div>
+        <div class="card">
+          <img src="https://picsum.photos" alt="Jellyfish" />
+          <div class="card-caption">Deep Blue Aquarium</div>
+        </div>
+      </div>
+      <button class="next-btn" type="button">Next</button>
+		
+		<div class="galleryText"><p>Description</p>
+		</div>
+    </section>
+
+  </div>
 
   <script>
-    const gallery = document.getElementById('gallery');
-    const nextBtn = document.getElementById('nextBtn');
-    let isAnimating = false;
+    document.querySelectorAll('.gallery-wrapper').forEach((wrapper) => {
+      const deck = wrapper.querySelector('[data-deck]');
+      const button = wrapper.querySelector('.next-btn');
+      let isAnimating = false;
 
-    function cycleImages() {
-      if (isAnimating) return;
-      
-      const topCard = gallery.firstElementChild;
-      if (!topCard) return;
+      // Position cards with slight rotations and offsets to look like a real stack
+      function layoutDeck() {
+        const cards = Array.from(deck.querySelectorAll('.card'));
+        const total = cards.length;
 
-      isAnimating = true;
-      // Trigger slide-out animation
-      topCard.classList.add('fly-out');
+        cards.forEach((card, index) => {
+          card.style.zIndex = total - index;
 
-      // Wait for animation to finish, then move card to the bottom of the stack
-      setTimeout(() => {
-        topCard.classList.remove('fly-out');
-        gallery.appendChild(topCard);
-        isAnimating = false;
-      }, 350); // Matches CSS transition timing
-    }
+          if (index === 0) {
+            // Top card sits straight and at full scale
+            card.style.transform = 'translate(0px, 0px) rotate(0deg) scale(1)';
+          } else {
+            // Subsequent cards fan out slightly behind the top card
+            const angle = index % 2 === 0 ? index * 2.5 : index * -2.5;
+            const yOffset = index * 4;
+            const scale = Math.max(0.85, 1 - index * 0.04);
+            card.style.transform = `translate(0px, ${yOffset}px) rotate(${angle}deg) scale(${scale})`;
+          }
+        });
+      }
 
-    // Cycle when clicking either the stack or the button
-    gallery.addEventListener('click', cycleImages);
-    nextBtn.addEventListener('click', cycleImages);
+      // Move the top card to the bottom of the deck
+      function cycleCard() {
+        if (isAnimating) return;
+        const cards = deck.querySelectorAll('.card');
+        if (cards.length <= 1) return;
+
+        isAnimating = true;
+        const topCard = cards[0];
+
+        // Trigger swipe-out animation
+        topCard.classList.add('is-swiping');
+
+        setTimeout(() => {
+          // Move DOM node to the end of the container (back of deck)
+          topCard.classList.remove('is-swiping');
+          deck.appendChild(topCard);
+          layoutDeck();
+          isAnimating = false;
+        }, 320);
+      }
+
+      // Initialize layout and attach event listeners
+      layoutDeck();
+      deck.addEventListener('click', cycleCard);
+      button.addEventListener('click', cycleCard);
+    });
   </script>
-	<p>&nbsp;</p>
-	<div class="text-box">
-      <h2>Text heading</h2>
-      <p>This is your text box sitting right below? the image. You can add paragraphs, buttons, or lists inside this container.</p>
-    </div>
-	
-	
-      <p>&nbsp;</p>
-    
-	
-	<div class="gallery-stack" id="gallery">
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 1 could be">
-      </div>
-    </div>
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 2 could be">
-      </div>
-    </div>
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 3 could be">
-      </div>
-    </div>
-</div>
-
-  <!-- Controls -->
-  <div class="controls">
-    <button id="nextBtn">Next</button>
-  </div></main>
-
-<script>
-    const gallery = document.getElementById('gallery');
-    const nextBtn = document.getElementById('nextBtn');
-    let isAnimating = false;
-
-    function cycleImages() {
-      if (isAnimating) return;
-      
-      const topCard = gallery.firstElementChild;
-      if (!topCard) return;
-
-      isAnimating = true;
-      // Trigger slide-out animation
-      topCard.classList.add('fly-out');
-
-      // Wait for animation to finish, then move card to the bottom of the stack
-      setTimeout(() => {
-        topCard.classList.remove('fly-out');
-        gallery.appendChild(topCard);
-        isAnimating = false;
-      }, 350); // Matches CSS transition timing
-    }
-
-    // Cycle when clicking either the stack or the button
-    gallery.addEventListener('click', cycleImages);
-    nextBtn.addEventListener('click', cycleImages);
-  </script>
-	<p>&nbsp;</p>
-	<div class="text-box">
-      <h2>Text heading</h2>
-      <p>This is your text box sitting right below? the image. You can add paragraphs, buttons, or lists inside this container.</p>
-    </div>
-	
-	<p>&nbsp;</p>
-    
-	
-	<div class="gallery-stack" id="gallery">
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 1 could be">
-      </div>
-    </div>
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 2 could be">
-      </div>
-    </div>
-    <div class="card">
-      <div class="side-by-side-container">
-        <img src="https://placeholder.com" alt="This is where an image 3 could be">
-      </div>
-    </div>
-</div>
-
-  <!-- Controls -->
-  <div class="controls">
-    <button id="nextBtn">Next</button>
-  </div></main>
-
-<script>
-    const gallery = document.getElementById('gallery');
-    const nextBtn = document.getElementById('nextBtn');
-    let isAnimating = false;
-
-    function cycleImages() {
-      if (isAnimating) return;
-      
-      const topCard = gallery.firstElementChild;
-      if (!topCard) return;
-
-      isAnimating = true;
-      // Trigger slide-out animation
-      topCard.classList.add('fly-out');
-
-      // Wait for animation to finish, then move card to the bottom of the stack
-      setTimeout(() => {
-        topCard.classList.remove('fly-out');
-        gallery.appendChild(topCard);
-        isAnimating = false;
-      }, 350); // Matches CSS transition timing
-    }
-
-    // Cycle when clicking either the stack or the button
-    gallery.addEventListener('click', cycleImages);
-    nextBtn.addEventListener('click', cycleImages);
-  </script>
-	<p>&nbsp;</p>
-	<div class="text-box">
-      <h2>Text heading</h2>
-      <p>This is your text box sitting right below? the image. You can add paragraphs, buttons, or lists inside this container.</p>
-    </div>
 
 </body>
 </html>

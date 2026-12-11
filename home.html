@@ -18,6 +18,10 @@ body {
 		width: 100%;
 		
 	}
+	.nav-left, .nav-right {
+		Display: flex;
+		gap: 20px;
+	}
 	
 .topnav {
 	z-index: 10;
@@ -27,6 +31,8 @@ body {
       top: 0;          /* Aligns it to the very top */
       left: 0;
       width: 100%;     /* Stretches across the full width */
+display: flex;
+	justify-content: space-between;
 }
 
 .topnav a {
@@ -109,12 +115,17 @@ body {
 <body>
 
 <div class="topnav">
-  <a class="active" href="#home">Home</a>
-  <a href="#contact">Contact</a>
-  <a href="models.html">Models</a>
-  <a href="games.html">Games&nbsp;</a>
+	<div>
   <a href="#home">Sean Hammer</a>
   </div>
+	<div>
+  <a class="active" href="#home">Home</a>
+  <a href="#contact">Contact</a>
+  <a href="models2.html">Models</a>
+  <a href="games2.html">Games&nbsp;</a>
+	</div>
+	
+	</div>
 
 <main class="content">
   <section id="videos">
@@ -140,23 +151,24 @@ body {
 -->
     <div class="gallery-row">
     <div class="image-frame">
-      <a href="models.html">
-      <img src="https://i.imgur.com/tguSQcE.png" alt="MODELS"></a>
+      <a href="models2.html">
+      <img src="" alt="MODELS"></a>
       </div>
 
     <div class="image-frame">
-      <a href="code-demo.html">
+      <a href="games2.html">
       <img src="image2.jpg" alt="CODE"></a>
     </div>
   </div>
   </section>
 
 
-  <section id="contact" class="footer_section">
+  
+</main>
+	<section id="contact" class="footer_section">
     <h2>Contact me</h2>
     <p>(716) 592-2640&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; schammer2005@gmail.com</p>
   </section>
-</main>
 </body>
 
                 
